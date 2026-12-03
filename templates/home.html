@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Главная — интернет-магазин</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link href="/static/css/style.css" rel="stylesheet">
+</head>
+<body class="d-flex flex-column min-vh-100 bg-light">
+
+<header>
+    <nav class="navbar navbar-expand-lg navbar-dark bg-dark">
+        <div class="container">
+            <a class="navbar-brand" href="/">Мой магазин</a>
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse"
+                    data-bs-target="#mainMenu" aria-controls="mainMenu"
+                    aria-expanded="false" aria-label="Меню">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+            <div class="collapse navbar-collapse" id="mainMenu">
+                <ul class="navbar-nav me-auto">
+                    <li class="nav-item"><a class="nav-link active" aria-current="page" href="/">Главная</a></li>
+                    <li class="nav-item"><a class="nav-link" href="/contacts/">Контакты</a></li>
+                    <li class="nav-item"><a class="nav-link" href="/admin/">Админка</a></li>
+                </ul>
+            </div>
+        </div>
+    </nav>
+</header>
+
+<main class="flex-grow-1">
+    <div class="container py-5">
+        <div class="p-5 mb-5 bg-white rounded-3 shadow-sm">
+            <h1 class="display-5 fw-bold">Добро пожаловать в магазин</h1>
+            <p class="lead mb-0">
+                Учебный проект интернет-магазина на Django: страницы, шаблоны и форма обратной связи.
+            </p>
+        </div>
+
+        <h2 class="h4 mb-4">Популярные товары</h2>
+        <div class="row row-cols-1 row-cols-md-3 g-4">
+            <div class="col">
+                <div class="card h-100 shadow-sm">
+                    <div class="card-body d-flex flex-column">
+                        <h5 class="card-title">Товар 1</h5>
+                        <h3 class="text-primary">$100</h3>
+                        <p class="card-text">Короткое описание первого товара из каталога.</p>
+                        <a href="#" class="btn btn-primary mt-auto">Купить</a>
+                    </div>
+                </div>
+            </div>
+            <div class="col">
+                <div class="card h-100 shadow-sm">
+                    <div class="card-body d-flex flex-column">
+                        <h5 class="card-title">Товар 2</h5>
+                        <h3 class="text-primary">$100</h3>
+                        <p class="card-text">Короткое описание второго товара из каталога.</p>
+                        <a href="#" class="btn btn-primary mt-auto">Купить</a>
+                    </div>
+                </div>
+            </div>
+            <div class="col">
+                <div class="card h-100 shadow-sm">
+                    <div class="card-body d-flex flex-column">
+                        <h5 class="card-title">Товар 3</h5>
+                        <h3 class="text-primary">$100</h3>
+                        <p class="card-text">Короткое описание третьего товара из каталога.</p>
+                        <a href="#" class="btn btn-primary mt-auto">Купить</a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</main>
+
+<footer class="bg-dark text-white-50 py-4 mt-auto">
+    <div class="container d-flex flex-column flex-md-row justify-content-between gap-2">
+        <span>© 2026 Мой магазин. Учебный проект на Django.</span>
+        <a class="link-light text-decoration-none" href="/contacts/">Связаться с нами</a>
+    </div>
+</footer>
+
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+</body>
+</html>
