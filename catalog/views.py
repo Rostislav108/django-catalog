@@ -28,13 +28,13 @@ def contacts(request: HttpRequest) -> HttpResponse:
     """
     if request.method == "POST":
         name = (request.POST.get("name") or "").strip()
-        email = (request.POST.get("email") or "").strip()
-        message = (request.POST.get("message") or "").strip()
+        phone = (request.POST.get("phone") or "").strip()
+        text = (request.POST.get("message") or "").strip()
 
-        if name and email and message:
+        if name and phone and text:
             messages.success(
                 request,
-                f"Спасибо, {name}! Сообщение отправлено, ответим на {email}.",
+                f"Спасибо, {name}! Сообщение отправлено, мы свяжемся с вами по номеру {phone}.",
             )
             return redirect("catalog:contacts")
         messages.error(request, "Заполните, пожалуйста, все поля формы.")
