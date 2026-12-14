@@ -25,18 +25,28 @@
             <div class="card mb-4 box-shadow">
                 <div class="card-body">
                     <table class="table table-striped">
+                        {% for contact in contacts %}
                         <tr>
-                            <td class="w-25">Страна</td>
-                            <td>Россия</td>
+                            <td class="w-25">Название</td>
+                            <td>{{ contact.name }}</td>
                         </tr>
                         <tr>
-                            <td class="w-25">ИНН</td>
-                            <td>7811000000</td>
+                            <td class="w-25">Телефон</td>
+                            <td>{{ contact.phone }}</td>
+                        </tr>
+                        <tr>
+                            <td class="w-25">Email</td>
+                            <td>{{ contact.email }}</td>
                         </tr>
                         <tr>
                             <td class="w-25">Адрес</td>
-                            <td>Санкт-Петербург, ул. Примерная, 1</td>
+                            <td>{{ contact.address }}</td>
                         </tr>
+                        {% empty %}
+                        <tr>
+                            <td>Контакты пока не заполнены — добавьте их через админку</td>
+                        </tr>
+                        {% endfor %}
                     </table>
                 </div>
             </div>
