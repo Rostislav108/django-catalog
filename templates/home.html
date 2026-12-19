@@ -1,0 +1,68 @@
+{% extends 'base.html' %}
+
+{% block title %}Skystore — каталог{% endblock %}
+
+{% block content %}
+<div class="pricing-header px-3 py-3 pt-md-5 pb-md-4 mx-auto text-center">
+    <h1 class="display-4">Skystore</h1>
+    <p class="lead">Skystore - это отличный вариант хранения ваших плагинов и примеров кода, который вы бы хотели
+        продать</p>
+</div>
+
+<div class="container">
+    <div class="row text-center">
+
+        {% for product in page_obj %}
+        <div class="col-12 col-md-4">
+            <div class="card mb-4 box-shadow h-100">
+                <a href="{% url 'catalog:product_detail' product.pk %}">
+                    {% if product.image %}
+                    <img src="{{ product.image.url }}" class="card-img-top" alt="{{ product.name }}"
+                         style="height: 220px; object-fit: cover;">
+                    {% else %}
+                    <div class="d-flex align-items-center justify-content-center bg-light text-muted"
+                         style="height: 220px;">Нет изображения</div>
+                    {% endif %}
+                </a>
+                <div class="card-body d-flex flex-column">
+                    <div class="card-header bg-white border-0 px-0">
+                        <h4 class="my-0 font-weight-normal">{{ product.name }}</h4>
+                    </div>
+                    <h1 class="card-title pricing-card-title">{{ product.price }} руб.</h1>
+                    <p class="mt-3 mb-4 text-muted">{{ product.description|truncatechars:100 }}</p>
+                    <a href="{% url 'catalog:product_detail' product.pk %}"
+                       class="btn btn-lg w-100 btn-outline-primary mt-auto">Подробнее</a>
+                </div>
+            </div>
+        </div>
+        {% empty %}
+        <p class="text-muted">Товаров пока нет — добавьте первый на странице «Добавить товар».</p>
+        {% endfor %}
+
+    </div>
+
+    {% if page_obj.has_other_pages %}
+    <nav aria-label="Навигация по страницам">
+        <ul class="pagination justify-content-center">
+            {% if page_obj.has_previous %}
+            <li class="page-item">
+                <a class="page-link" href="?page={{ page_obj.previous_page_number }}">← Назад</a>
+            </li>
+            {% endif %}
+
+            {% for num in page_obj.paginator.page_range %}
+            <li class="page-item {% if num == page_obj.number %}active{% endif %}">
+                <a class="page-link" href="?page={{ num }}">{{ num }}</a>
+            </li>
+            {% endfor %}
+
+            {% if page_obj.has_next %}
+            <li class="page-item">
+                <a class="page-link" href="?page={{ page_obj.next_page_number }}">Вперёд →</a>
+            </li>
+            {% endif %}
+        </ul>
+    </nav>
+    {% endif %}
+</div>
+{% endblock %}
