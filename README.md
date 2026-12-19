@@ -116,11 +116,30 @@ python manage.py load_test_data
 # Загружено: категорий — 3, продуктов — 4
 ```
 
+## Страницы каталога (шаблоны и формы)
+
+| Адрес | View | Что показывает |
+|---|---|---|
+| `/` | `catalog.views.home` | список товаров в цикле `{% for %}`: изображение, название, цена, описание, обрезанное до 100 знаков (`truncatechars:100`); постраничный вывод (по 6 товаров) |
+| `/products/<int:pk>/` (name `product_detail`) | `catalog.views.product_detail` | страница товара: название, категория, цена, описание, изображение, даты; ссылка «Назад в каталог» |
+| `/products/add/` (name `product_add`) | `catalog.views.product_add` | форма добавления товара (`ProductForm`, `ModelForm`): обязательные поля, проверка цены > 0, `csrf_token`, ошибки выводятся под полями, товар сохраняется в БД |
+| `/contacts/` | `catalog.views.contacts` | контакты из модели `Contact` + форма обратной связи |
+
+Данные на главной берутся запросом `Product.objects.all()`.
+
+Шаблоны:
+
+- `templates/base.html` — общий шаблон: шапка, блок сообщений, `{% block content %}`, подвал, стили;
+- `templates/includes/menu.html` — подшаблон главного меню, подключается в `base.html` через `{% include %}`;
+- `templates/home.html`, `product_detail.html`, `product_form.html`, `contacts.html` — наследуют `base.html` (`{% extends 'base.html' %}`).
+
 ## Дополнительные задания
 
 - главная страница (`catalog.views.home`) выводит последние 5 созданных продуктов
   и печатает их в консоль;
 - на странице контактов выводятся данные из модели `Contact`, заполненной через админку.
+- форма добавления товара (`/products/add/`) с проверкой полей и сохранением в БД;
+- постраничный вывод списка товаров на главной (Paginator, по 6 на страницу).
 
 ## Запуск
 
@@ -130,4 +149,5 @@ python manage.py migrate
 python manage.py runserver
 ```
 
-Страницы: `/` — главная, `/contacts/` — контакты, `/admin/` — админка.
+Страницы: `/` — главная, `/products/<pk>/` — товар, `/products/add/` — добавить товар,
+`/contacts/` — контакты, `/admin/` — админка.

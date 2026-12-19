@@ -1,14 +1,18 @@
 """Контроллеры приложения catalog."""
 
 from django.contrib import messages
+from django.core.paginator import Paginator
 from django.http import HttpRequest, HttpResponse
-from django.shortcuts import redirect, render
+from django.shortcuts import get_object_or_404, redirect, render
 
+from catalog.forms import ProductForm
 from catalog.models import Contact, Product
+
+PRODUCTS_PER_PAGE = 6
 
 
 def home(request: HttpRequest) -> HttpResponse:
-    """Отображает главную страницу: последние 5 товаров.
+    """Главная страница: список всех товаров с постраничным выводом.
 
     Args:
         request: HTTP-запрос.
@@ -16,13 +20,46 @@ def home(request: HttpRequest) -> HttpResponse:
     Returns:
         Ответ с отрендеренным шаблоном ``home.html``.
     """
-    latest_products = Product.objects.select_related('category').order_by('-created_at')[:5]
+    products = Product.objects.all()
+    paginator = Paginator(products, PRODUCTS_PER_PAGE)
+    page_number = request.GET.get('page')
+    page_obj = paginator.get_page(page_number)
+    return render(request, 'home.html', {'page_obj': page_obj})
 
-    print('Последние 5 продуктов:')
-    for product in latest_products:
-        print(f'  {product.name} — {product.price} руб. ({product.category})')
 
-    return render(request, 'home.html', {'products': latest_products})
+def product_detail(request: HttpRequest, pk: int) -> HttpResponse:
+    """Страница с подробной информацией о товаре.
+
+    Args:
+        request: HTTP-запрос.
+        pk: первичный ключ товара.
+
+    Returns:
+        Ответ с отрендеренным шаблоном ``product_detail.html``.
+    """
+    product = get_object_or_404(Product, pk=pk)
+    return render(request, 'product_detail.html', {'product': product})
+
+
+def product_add(request: HttpRequest) -> HttpResponse:
+    """Добавление нового товара через форму.
+
+    Args:
+        request: HTTP-запрос (GET — показать форму, POST — принять и сохранить).
+
+    Returns:
+        Ответ с шаблоном формы или редирект на страницу созданного товара.
+    """
+    if request.method == 'POST':
+        form = ProductForm(request.POST, request.FILES)
+        if form.is_valid():
+            product = form.save()
+            messages.success(request, f'Товар «{product.name}» добавлен.')
+            return redirect('catalog:product_detail', pk=product.pk)
+    else:
+        form = ProductForm()
+
+    return render(request, 'product_form.html', {'form': form})
 
 
 def contacts(request: HttpRequest) -> HttpResponse:
