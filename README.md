@@ -120,10 +120,10 @@ python manage.py load_test_data
 
 | Адрес | View | Что показывает |
 |---|---|---|
-| `/` | `catalog.views.home` | список товаров в цикле `{% for %}`: изображение, название, цена, описание, обрезанное до 100 знаков (`truncatechars:100`); постраничный вывод (по 6 товаров) |
-| `/products/<int:pk>/` (name `product_detail`) | `catalog.views.product_detail` | страница товара: название, категория, цена, описание, изображение, даты; ссылка «Назад в каталог» |
-| `/products/add/` (name `product_add`) | `catalog.views.product_add` | форма добавления товара (`ProductForm`, `ModelForm`): обязательные поля, проверка цены > 0, `csrf_token`, ошибки выводятся под полями, товар сохраняется в БД |
-| `/contacts/` | `catalog.views.contacts` | контакты из модели `Contact` + форма обратной связи |
+| `/` | `catalog.views.ProductListView` | список товаров в цикле `{% for %}`: изображение, название, цена, описание, обрезанное до 100 знаков (`truncatechars:100`); постраничный вывод (по 6 товаров) |
+| `/products/<int:pk>/` (name `product_detail`) | `catalog.views.ProductDetailView` | страница товара: название, категория, цена, описание, изображение, даты; ссылка «Назад в каталог» |
+| `/products/add/` (name `product_add`) | `catalog.views.ProductCreateView` | форма добавления товара (`ProductForm`, `ModelForm`): обязательные поля, проверка цены > 0, `csrf_token`, ошибки выводятся под полями, товар сохраняется в БД |
+| `/contacts/` | `catalog.views.ContactsView` | контакты из модели `Contact` + форма обратной связи |
 
 Данные на главной берутся запросом `Product.objects.all()`.
 
@@ -133,13 +133,31 @@ python manage.py load_test_data
 - `templates/includes/menu.html` — подшаблон главного меню, подключается в `base.html` через `{% include %}`;
 - `templates/home.html`, `product_detail.html`, `product_form.html`, `contacts.html` — наследуют `base.html` (`{% extends 'base.html' %}`).
 
+## Блог (приложение `blog`)
+
+Модель `BlogPost` (`blog/models.py`): `title` (заголовок), `content` (содержание),
+`preview` (превью-изображение), `created_at` (дата создания), `is_published`
+(признак публикации), `views_count` (количество просмотров). `Meta` с `verbose_name`
+и `verbose_name_plural`, метод `__str__`.
+
+CRUD на CBV (все шаблоны наследуют `base.html`, меню — из `includes/menu.html`):
+
+| Адрес | Класс | Что делает |
+|---|---|---|
+| `/blogs/` (name `post_list`) | `BlogPostListView` | список статей: `get_queryset` → `filter(is_published=True)` — только опубликованные |
+| `/blogs/<int:pk>/` (name `post_detail`) | `BlogPostDetailView` | страница статьи; `get_object` увеличивает `views_count` на 1, при 100 просмотрах отправляет письмо-поздравление (`send_mail`, консольный backend) |
+| `/blogs/create/` (name `post_create`) | `BlogPostCreateView` | создание статьи (форма `BlogPostForm`), после сохранения → страница статьи |
+| `/blogs/<int:pk>/edit/` (name `post_update`) | `BlogPostUpdateView` | редактирование; `get_success_url` → страница отредактированной статьи |
+| `/blogs/<int:pk>/delete/` (name `post_delete`) | `BlogPostDeleteView` | удаление с подтверждением, затем → `/blogs/` |
+
+URL приложения подключены в `config/urls.py` через `path('blogs/', include('blog.urls'))`.
+
 ## Дополнительные задания
 
-- главная страница (`catalog.views.home`) выводит последние 5 созданных продуктов
-  и печатает их в консоль;
-- на странице контактов выводятся данные из модели `Contact`, заполненной через админку.
+- на странице контактов выводятся данные из модели `Contact`, заполненной через админку;
 - форма добавления товара (`/products/add/`) с проверкой полей и сохранением в БД;
-- постраничный вывод списка товаров на главной (Paginator, по 6 на страницу).
+- постраничный вывод списка товаров на главной (Paginator, по 6 на страницу);
+- блог: письмо-поздравление при достижении статьёй 100 просмотров.
 
 ## Запуск
 
@@ -150,4 +168,4 @@ python manage.py runserver
 ```
 
 Страницы: `/` — главная, `/products/<pk>/` — товар, `/products/add/` — добавить товар,
-`/contacts/` — контакты, `/admin/` — админка.
+`/contacts/` — контакты, `/blogs/` — блог, `/admin/` — админка.
