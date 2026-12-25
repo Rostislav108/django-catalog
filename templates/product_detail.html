@@ -1,0 +1,44 @@
+{% extends 'base.html' %}
+
+{% block title %}{{ product.name }}{% endblock %}
+
+{% block content %}
+<div class="container py-4">
+
+    <nav aria-label="breadcrumb">
+        <ol class="breadcrumb">
+            <li class="breadcrumb-item"><a href="{% url 'catalog:home' %}">Каталог</a></li>
+            <li class="breadcrumb-item active" aria-current="page">{{ product.name }}</li>
+        </ol>
+    </nav>
+
+    <div class="row">
+
+        <div class="col-12 col-md-5 mb-4">
+            {% if product.image %}
+            <img src="{{ product.image.url }}" class="img-fluid rounded border" alt="{{ product.name }}">
+            {% else %}
+            <div class="d-flex align-items-center justify-content-center bg-light text-muted border rounded"
+                 style="height: 320px;">Нет изображения</div>
+            {% endif %}
+        </div>
+
+        <div class="col-12 col-md-7">
+            <h1 class="mb-2">{{ product.name }}</h1>
+            <p class="text-muted mb-3">Категория: {{ product.category }}</p>
+
+            <h2 class="text-primary mb-4">{{ product.price }} руб.</h2>
+
+            <p>{{ product.description }}</p>
+
+            <ul class="list-unstyled text-muted small mb-4">
+                <li>Создан: {{ product.created_at }}</li>
+                <li>Изменён: {{ product.updated_at }}</li>
+            </ul>
+
+            <a href="{% url 'catalog:home' %}" class="btn btn-outline-secondary">← Назад в каталог</a>
+        </div>
+
+    </div>
+</div>
+{% endblock %}
